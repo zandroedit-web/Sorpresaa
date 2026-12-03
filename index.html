@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una sorpresa para ti</title>
+<style>
+:root{--gold:#e8bd68;--cream:#fff5df;--rose:#d96b83;--ink:#33233a;--deep:#171322}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 15%,#4b345e 0,#211b35 42%,#100e1a 100%);font-family:Georgia,"Times New Roman",serif;color:var(--cream);overflow-x:hidden}
+.scene{width:min(920px,100%);text-align:center}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:normal;margin:0 0 8px;color:#ffe4a9;text-shadow:0 3px 20px #0008}
+.subtitle{margin:0 0 26px;color:#e5d6ef;font:1rem/1.6 system-ui,sans-serif}
+.panel{background:linear-gradient(145deg,#30253fdd,#171323ee);border:1px solid #e8bd6855;border-radius:26px;padding:clamp(18px,4vw,36px);box-shadow:0 25px 80px #0006;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:10px;border:1px solid #f4d99a22;border-radius:19px;pointer-events:none}
+button{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#f6d88e,#c99445);color:#281c2d;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 5px 0 #80572d;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #80572d}
+input{width:min(250px,100%);padding:14px 16px;border:1px solid #e8bd68aa;border-radius:14px;background:#100e1acc;color:#fff;text-align:center;font-size:1.35rem;letter-spacing:.35em;outline:none}
+input:focus{box-shadow:0 0 0 3px #e8bd6833}
+.lock{display:grid;gap:15px;justify-items:center;padding:14px}
+.lock-icon{font-size:4rem;filter:drop-shadow(0 8px 18px #0006)}
+.feedback{min-height:24px;color:#ffd9df;font: .95rem system-ui,sans-serif}
+.hidden{display:none!important}
+.safe-stage{min-height:330px;display:grid;place-items:center;perspective:900px}
+.safe{width:min(380px,85vw);height:260px;position:relative;border-radius:20px;background:linear-gradient(135deg,#b9bbc4,#777c8b 45%,#4b5061);border:8px solid #d5d4d2;box-shadow:inset 0 0 0 4px #343846,0 25px 40px #0005;transition:transform 1.2s}
+.safe-door{position:absolute;inset:12px;border:3px solid #dfe0e5;border-radius:13px;background:linear-gradient(145deg,#969ba9,#555c6e);display:grid;place-items:center;transition:transform 1.2s,opacity 1s;transform-origin:left center}
+.safe-wheel{width:95px;height:95px;border-radius:50%;border:10px ridge #e4e3df;background:radial-gradient(circle,#343744 0 28%,#a7aab2 30% 43%,#444958 45%);display:grid;place-items:center;color:#fff;font-size:1.6rem;box-shadow:0 5px 15px #0005}
+.safe-handle{position:absolute;right:28px;top:50%;width:35px;height:35px;border-radius:50%;border:6px ridge #e6e2d9;background:#8b8e98}
+.safe.open .safe-door{transform:rotateY(-115deg);opacity:.2}
+.safe.open{transform:translateY(8px)}
+.bouquet{position:relative;width:min(500px,100%);height:320px;margin:0 auto 12px}
+.stems{position:absolute;bottom:15px;left:50%;width:240px;height:210px;transform:translateX(-50%);background:linear-gradient(90deg,transparent 49%,#467b52 49% 51%,transparent 51%);clip-path:polygon(48% 0,52% 0,70% 100%,30% 100%)}
+.wrap{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:260px;height:180px;background:linear-gradient(120deg,#f4d5bbcc,#fff1d6dd);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);border-bottom:5px solid #c8899a}
+.ribbon{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:180px;height:25px;background:#b75d78;border-radius:4px}
+.flower{position:absolute;width:72px;height:72px;display:grid;place-items:center;font-size:55px;filter:drop-shadow(0 5px 5px #0002);animation:bloom .8s both}
+.flower:nth-child(1){left:22%;top:60px}.flower:nth-child(2){left:39%;top:18px}.flower:nth-child(3){left:56%;top:58px}.flower:nth-child(4){left:31%;top:112px}.flower:nth-child(5){left:50%;top:125px}.flower:nth-child(6){left:12%;top:125px}.flower:nth-child(7){left:68%;top:120px}
+@keyframes bloom{from{transform:scale(.1) rotate(-35deg);opacity:0}to{transform:scale(1);opacity:1}}
+.card{max-width:680px;margin:0 auto;padding:24px;border:1px solid #e8bd6870;border-radius:18px;background:#fff8e9;color:#51384a;box-shadow:0 15px 40px #0003}
+.card h2{font-weight:normal;color:#a34f6b;margin:0 0 14px;font-size:1.8rem}
+.letter{font-size:1.2rem;line-height:1.9;white-space:pre-line}
+.gift{width:190px;height:145px;margin:24px auto 18px;position:relative;cursor:pointer;filter:drop-shadow(0 12px 10px #0003);transition:transform .2s}
+.gift:hover{transform:scale(1.04)}
+.gift-box{position:absolute;bottom:0;width:190px;height:115px;background:linear-gradient(135deg,#b94e70,#8b2f54);border-radius:5px}
+.gift-lid{position:absolute;top:15px;left:-8px;width:206px;height:40px;background:linear-gradient(135deg,#e58aa2,#b94e70);border-radius:5px;transition:transform .7s;transform-origin:right bottom}
+.gift-ribbon{position:absolute;left:78px;top:15px;width:35px;height:145px;background:#f3d37e}
+.bow{position:absolute;top:0;left:65px;font-size:50px;color:#f5d98d}
+.gift.unwrapped .gift-lid{transform:translate(30px,-75px) rotate(18deg)}
+.car-wrap{max-width:520px;margin:20px auto;padding:22px;background:#f4eadb;border-radius:18px;color:#382d3a}
+.car{height:135px;position:relative;margin:10px auto 20px;max-width:390px}
+.car-body{position:absolute;left:8%;right:7%;bottom:34px;height:60px;background:linear-gradient(#e75a46,#a8242d);border-radius:55% 40% 15% 15%;border:3px solid #76202a;transform:skewX(-7deg)}
+.car-roof{position:absolute;left:32%;bottom:82px;width:42%;height:45px;background:#d9e8ef;border:5px solid #a8242d;border-radius:55% 45% 0 0;transform:skewX(-10deg)}
+.car-stripe{position:absolute;left:12%;right:10%;bottom:58px;height:8px;background:#f7d55f}
+.wheel{position:absolute;bottom:20px;width:49px;height:49px;border:8px solid #222;border-radius:50%;background:#c9cbd0;box-shadow:inset 0 0 0 5px #555}
+.wheel.one{left:18%}.wheel.two{right:18%}
+.car-label{font:700 .85rem system-ui,sans-serif;color:#6b2634;letter-spacing:.1em}
+.final{font-size:1.2rem;line-height:1.8;color:#f5dfb1}
+
+/* ESCENA FINAL: ESCRITORIO Y CARTA */
+.desk-scene{max-width:740px;margin:0 auto}
+.desk-character{font-size:clamp(4rem,12vw,7rem);line-height:1.15;animation:arrive 1.3s ease both}
+@keyframes arrive{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:translateX(0)}}
+.desk{position:relative;margin:8px auto 25px;width:min(560px,100%);height:155px;border-radius:15px 15px 7px 7px;background:linear-gradient(180deg,#bd8b69 0 18%,#87583e 18% 100%);box-shadow:0 18px 30px #0005}
+.desk-paper{position:absolute;left:50%;top:-24px;transform:translateX(-50%) rotate(-2deg);width:min(330px,75%);height:100px;border-radius:5px;background:#fff5df;box-shadow:0 4px 12px #0003;color:#b56b83;display:grid;place-items:center;font-size:1.1rem}
+.desk-laptop{position:absolute;right:7%;top:-43px;width:105px;height:70px;border:7px solid #7e7189;border-bottom-width:12px;border-radius:8px;background:#30253f;display:grid;place-items:center;color:#e8bd68;font-size:1.5rem}
+.write-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:normal;color:#ffe4a9;margin:15px 0}
+.write-hint{font:1rem/1.7 system-ui,sans-serif;color:#e5d6ef}
+#writeInput{display:block;width:100%;min-height:115px;resize:vertical;margin:18px 0;padding:17px;border-radius:16px;border:1px solid #e8bd68aa;background:#100e1acc;color:#fff5df;font:1.05rem/1.6 system-ui,sans-serif;letter-spacing:normal;text-align:left}
+.typed-letter{min-height:130px;padding:22px;border-radius:17px;background:#fff8e9;color:#51384a;font-size:1.2rem;line-height:1.9;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.finished-label{font-size:clamp(1.6rem,4vw,2.4rem);color:#ffe4a9;margin:20px 0}
+.save-note{font:.9rem/1.6 system-ui,sans-serif;color:#cbbbd9;margin-top:14px}
+footer{margin-top:20px;color:#b9a9ca;font: .8rem system-ui,sans-serif}
+@media(max-width:500px){.safe-stage{min-height:280px}.safe{height:220px}.bouquet{height:280px}.flower{font-size:46px}.card{padding:18px}.letter{font-size:1.08rem}.desk{height:125px}.desk-paper{height:80px}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <h1>Una pequeña sorpresa</h1>
+  <p class="subtitle">Hay algo guardado aquí… y solo tú puedes descubrirlo.</p>
+  <section class="panel">
+    <div id="lockScreen" class="lock">
+      <div class="lock-icon" aria-hidden="true">🔐</div>
+      <p>Introduce la contraseña de la caja fuerte</p>
+      <input id="password" type="password" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Contraseña de cinco cifras">
+      <button id="unlock">Abrir caja fuerte</button>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div id="safeScreen" class="hidden">
+      <div class="safe-stage"><div id="safe" class="safe"><div class="safe-door"><div class="safe-wheel">✦</div><div class="safe-handle"></div></div></div></div>
+      <div id="inside" class="hidden">
+        <h2 style="color:#ffe4a9;font-weight:normal">Para alguien muy especial</h2>
+        <div class="bouquet" aria-label="Ramo ilustrado de flores">
+          <div class="stems"></div><div class="wrap"></div><div class="ribbon"></div>
+          <div class="flower">🌼</div><div class="flower">🌷</div><div class="flower">🌸</div><div class="flower">🌹</div><div class="flower">🌺</div><div class="flower">🌻</div><div class="flower">🌼</div>
+        </div>
+        <div class="card">
+          <h2>Una carta para ti</h2>
+          <div class="letter" id="letterText">eres una chica especial eres una amiga asombrosa dulce guapa amable inteligente admirable la más fuerte del mundo doy gracias por tenerte en mi vida por tener a la enana más dulce perfecta del mundo</div>
+          <button id="toGift" style="margin-top:20px">Descubrir el regalo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="giftScreen" class="hidden">
+      <h2 style="color:#ffe4a9;font-weight:normal">Todavía queda una sorpresa…</h2>
+      <p>Haz clic en el paquete para acercarte a él.</p>
+      <div id="gift" class="gift" role="button" tabindex="0" aria-label="Paquete de regalo">
+        <div class="gift-box"></div><div class="gift-ribbon"></div><div class="gift-lid"></div><div class="bow">🎀</div>
+      </div>
+      <button id="unwrap" class="hidden">Romper envoltorio</button>
+      <div id="carReveal" class="hidden car-wrap">
+        <h2>¡Un pequeño coche para ti!</h2>
+        <div class="car" aria-label="Ilustración de un coche de juguete">
+          <div class="car-roof"></div><div class="car-body"></div><div class="car-stripe"></div><div class="wheel one"></div><div class="wheel two"></div>
+        </div>
+        <div class="car-label">HOT WHEELS · MINI COCHE</div>
+        <p>Un detalle elegido pensando en ti.</p>
+        <button id="behind">Mirar detrás del paquete</button>
+      </div>
+    </div>
+
+    <div id="messageScreen" class="hidden">
+      <div class="card">
+        <h2>Un último mensaje</h2>
+        <p class="letter">se que te gusta por eso me esforcé para darte un gran regalo por ser una amiga preciosa valiosa importante única tan perfecta como la belleza de una flor de loto eres la mejor enserio te quiero</p>
+        <button id="finish" style="margin-top:18px">Cerrar la caja fuerte</button>
+      </div>
+    </div>
+
+    <div id="endScreen" class="hidden">
+      <div class="final">La caja se ha cerrado…<br>pero el cariño que guarda esta sorpresa se queda contigo. ✨</div>
+      <button id="restart" style="margin-top:20px">Volver a vivir la sorpresa</button>
+    </div>
+
+    <!-- NUEVA ESCENA DEL ESCRITORIO -->
+    <div id="deskScreen" class="hidden">
+      <div class="desk-scene">
+        <h2 class="write-title">Una última carta, escrita para ti</h2>
+        <p class="write-hint">El personaje se ha sentado en su escritorio. Escribe unas palabras para acompañarlo mientras termina esta carta especial.</p>
+        <div class="desk-character" aria-label="Personaje sentado escribiendo">🧑🏻‍💻</div>
+        <div class="desk">
+          <div class="desk-paper" id="paperLabel">ESCRIBE AQUÍ</div>
+          <div class="desk-laptop">✦</div>
+        </div>
+        <textarea id="writeInput" placeholder="ESCRIBE AQUÍ..." aria-label="Escribe aquí para acompañar la carta"></textarea>
+        <div id="fixedLetter" class="typed-letter"></div>
+        <h2 id="finishedLabel" class="finished-label hidden">TERMINASTE LA CARTA</h2>
+        <button id="saveLetter" class="hidden">GUARDAR CARTA</button>
+        <p id="saveNote" class="save-note">La carta se irá revelando poco a poco mientras escribes.</p>
+      </div>
+    </div>
+
+    <div id="savedScreen" class="hidden">
+      <div class="card">
+        <h2>La carta se ha guardado</h2>
+        <p class="letter">Gracias por llegar hasta el final de esta pequeña sorpresa. Que estas palabras te acompañen y te recuerden lo importante que eres.</p>
+        <button id="restartSaved" style="margin-top:20px">Volver a vivir la sorpresa</button>
+      </div>
+    </div>
+  </section>
+  <footer>Una sorpresa hecha con cariño, detalle a detalle.</footer>
+</main>
+<script>
+/* PERSONALIZA AQUÍ: contraseña y textos */
+const PASSWORD = "11226";
+const LETTER = "eres una chica especial eres una amiga asombrosa dulce guapa amable inteligente admirable la más fuerte del mundo doy gracias por tenerte en mi vida por tener a la enana más dulce perfecta del mundo";
+const GIFT_MESSAGE = "se que te gusta por eso me esforcé para darte un gran regalo por ser una amiga preciosa valiosa importante única tan perfecta como la belleza de una flor de loto eres la mejor enserio te quiero";
+document.getElementById("letterText").textContent = LETTER;
+document.querySelector("#messageScreen .letter").textContent = GIFT_MESSAGE;
+const $ = id => document.getElementById(id);
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+$("unlock").addEventListener("click",()=>{
+  if($("password").value===PASSWORD){
+    hide("lockScreen");show("safeScreen");
+    setTimeout(()=>{$("safe").classList.add("open");setTimeout(()=>show("inside"),900)},250);
+  }else{$("feedback").textContent="Esa no es la contraseña. Prueba otra vez."; $("password").value="";$("password").focus()}
+});
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("unlock").click()});
+$("toGift").addEventListener("click",()=>{hide("safeScreen");show("giftScreen")});
+$("gift").addEventListener("click",()=>show("unwrap"));
+$("gift").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show("unwrap")}});
+$("unwrap").addEventListener("click",()=>{$("gift").classList.add("unwrapped");show("carReveal");$("unwrap").disabled=true;$("unwrap").textContent="Envoltorio abierto"});
+$("behind").addEventListener("click",()=>{hide("giftScreen");show("messageScreen")});
+
+/* Al terminar el mensaje, pasa al escritorio */
+$("finish").addEventListener("click",()=>{
+  hide("messageScreen");
+  show("deskScreen");
+  $("writeInput").focus({preventScroll:true});
+});
+
+/* Carta final: el texto escrito inicia la animación, pero no altera el mensaje */
+const FINAL_LETTER = "Te quiero, eres importante y en serio, si tu abuelo pudiera verte estaría muy orgulloso de ti. Eres una mujer espectacular, aparte de la obra de arte que eres de guapa, eres una mujer única y especial. Estoy orgulloso de ti. Te quiere mucho, Alejandro.";
+let letterIndex = 0;
+let typingTimer = null;
+let typingStarted = false;
+const typedOutput = $("fixedLetter");
+const writeInput = $("writeInput");
+
+function revealNextCharacter(){
+  if(letterIndex < FINAL_LETTER.length){
+    typedOutput.textContent += FINAL_LETTER.charAt(letterIndex);
+    letterIndex++;
+  }
+  if(letterIndex >= FINAL_LETTER.length){
+    clearInterval(typingTimer);
+    typingTimer = null;
+    writeInput.disabled = true;
+    writeInput.classList.add("hidden");
+    $("paperLabel").textContent = "";
+    $("paperLabel").classList.add("hidden");
+    $("finishedLabel").classList.remove("hidden");
+    $("saveLetter").classList.remove("hidden");
+    $("saveNote").textContent = "La carta está completa. Puedes guardarla ahora.";
+  }
+}
+
+writeInput.addEventListener("input",()=>{
+  if(!typingStarted && writeInput.value.length > 0){
+    typingStarted = true;
+    $("paperLabel").textContent = "ESCRIBIENDO...";
+    $("saveNote").textContent = "Tu escritura ha despertado la carta. Espera mientras aparece el mensaje.";
+    typingTimer = setInterval(revealNextCharacter,48);
+  }
+});
+
+$("saveLetter").addEventListener("click",()=>{
+  try{
+    localStorage.setItem("sorpresa_carta_alejandro",FINAL_LETTER);
+    localStorage.setItem("sorpresa_carta_guardada","sí");
+    hide("deskScreen");
+    show("savedScreen");
+  }catch(error){
+    $("saveNote").textContent = "Tu navegador no permitió guardar la carta. Puedes copiar el texto que aparece arriba.";
+  }
+});
+
+$("restart").addEventListener("click",()=>location.reload());
+$("restartSaved").addEventListener("click",()=>location.reload());
+</script>
+</body>
+</html>
